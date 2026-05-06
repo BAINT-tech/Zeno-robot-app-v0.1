@@ -32,6 +32,7 @@
   .online-dot { display:flex; align-items:center; gap:6px; font-family:var(--mono); font-size:9px; color:var(--green); letter-spacing:0.06em; }
   .dot { width:7px; height:7px; border-radius:50%; background:var(--green); animation:blink 2s ease-in-out infinite; }
   @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  @keyframes spin { to { transform:rotate(360deg); } }
   .bottomnav { display:flex; background:var(--surface); border-top:1px solid var(--border); padding:10px 0 14px; flex-shrink:0; }
   .nav-btn { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; padding:4px 0; transition:all 0.15s; }
   .nav-icon { width:26px; height:26px; display:flex; align-items:center; justify-content:center; border-radius:8px; transition:all 0.15s; }
@@ -118,12 +119,7 @@
   .cam-dots { display:flex; gap:8px; }
   .cam-dot { width:10px; height:10px; border-radius:50%; background:var(--panel); border:1px solid var(--border); cursor:pointer; transition:all 0.15s; }
   .cam-dot.active { background:var(--blue); border-color:var(--blue); }
-  .cam-feed { flex:1; margin:0 16px; border-radius:16px; overflow:hidden; position:relative; background:#1a2535; }
-  .cam-feed-fake { width:100%; height:100%; background:linear-gradient(180deg,#2a3a4a 0%,#1e2d3d 40%,#2d3d2d 40%,#1a2a1a 100%); position:relative; overflow:hidden; }
-  .cam-window { position:absolute; top:8%; left:12%; width:28%; height:38%; background:linear-gradient(135deg,#a0c8e8,#d0e8f8,#b0d0f0); border-radius:4px; border:3px solid #3a4a5a; }
-  .cam-sofa { position:absolute; bottom:20%; left:50%; transform:translateX(-50%); width:70%; height:25%; background:#4a5a6a; border-radius:8px 8px 0 0; }
-  .cam-sofa::before { content:''; position:absolute; bottom:100%; left:5%; right:5%; height:35%; background:#5a6a7a; border-radius:6px 6px 0 0; }
-  .cam-table { position:absolute; bottom:18%; left:50%; transform:translateX(-50%); width:40%; height:6%; background:#6a5040; border-radius:4px; }
+  .cam-feed { flex:1; margin:0 16px; border-radius:16px; overflow:hidden; position:relative; background:#000; }
   .cam-controls { display:flex; align-items:center; justify-content:space-between; padding:12px 20px; gap:10px; }
   .cam-icon-btn { width:36px; height:36px; background:var(--panel); border:1px solid var(--border); border-radius:10px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--text-muted); font-size:14px; transition:all 0.15s; }
   .cam-icon-btn:active { background:var(--panel2); transform:scale(0.9); color:var(--blue); }
@@ -134,7 +130,7 @@
   .cam-arrow.cam-center { background:var(--panel2); cursor:default; }
   .cam-footer-label { text-align:center; font-family:var(--mono); font-size:9px; letter-spacing:0.2em; color:var(--text-muted); padding:4px 0 10px; }
 
-  /* CONCEPT OVERLAY */
+  /* CONCEPT */
   .concept-body { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:30px 32px; }
   .concept-tag { font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--blue); margin-bottom:20px; align-self:flex-start; }
   .concept-text { font-size:18px; font-weight:500; color:var(--text); line-height:1.6; margin-bottom:48px; align-self:flex-start; }
@@ -393,17 +389,32 @@
         <div class="cam-dot" onclick="this.parentElement.querySelectorAll('.cam-dot').forEach(d=>d.classList.remove('active'));this.classList.add('active')"></div>
       </div>
     </div>
-    <div class="cam-feed">
-      <div class="cam-feed-fake">
-        <div class="cam-window"></div>
-        <div class="cam-sofa"></div>
-        <div class="cam-table"></div>
+
+    <div class="cam-feed" style="position:relative;background:#000">
+      <video id="camVideo" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover;display:block;border-radius:16px"></video>
+      <div id="camFallback" style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:var(--panel)">
+        <div style="font-size:32px">📷</div>
+        <div style="font-family:var(--mono);font-size:9px;color:var(--text-muted);letter-spacing:0.1em;text-align:center;padding:0 20px">CAMERA PERMISSION DENIED<br><br>Allow camera access in your<br>browser settings and reload</div>
+      </div>
+      <div id="camLoading" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:var(--bg)">
+        <div style="width:36px;height:36px;border:2px solid rgba(0,170,255,0.2);border-top-color:var(--blue);border-radius:50%;animation:spin 0.8s linear infinite"></div>
+        <div style="font-family:var(--mono);font-size:9px;color:var(--text-muted);letter-spacing:0.1em">INITIALIZING CAMERA</div>
+      </div>
+      <div style="position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);border-radius:16px"></div>
+      <div style="position:absolute;top:10px;left:10px;width:20px;height:20px;border-top:2px solid var(--blue);border-left:2px solid var(--blue);opacity:0.6"></div>
+      <div style="position:absolute;top:10px;right:10px;width:20px;height:20px;border-top:2px solid var(--blue);border-right:2px solid var(--blue);opacity:0.6"></div>
+      <div style="position:absolute;bottom:10px;left:10px;width:20px;height:20px;border-bottom:2px solid var(--blue);border-left:2px solid var(--blue);opacity:0.6"></div>
+      <div style="position:absolute;bottom:10px;right:10px;width:20px;height:20px;border-bottom:2px solid var(--blue);border-right:2px solid var(--blue);opacity:0.6"></div>
+      <div style="position:absolute;top:14px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.5);border:1px solid rgba(255,68,68,0.4);border-radius:20px;padding:3px 10px;display:flex;align-items:center;gap:5px">
+        <div style="width:5px;height:5px;border-radius:50%;background:#ff4444;animation:blink 1s ease-in-out infinite"></div>
+        <span style="font-family:var(--mono);font-size:8px;color:#ff8888;letter-spacing:0.1em">LIVE</span>
       </div>
     </div>
+
     <div class="cam-controls">
       <div style="display:flex;gap:8px">
-        <div class="cam-icon-btn" onclick="showToast('📷 Snapshot saved')">📷</div>
-        <div class="cam-icon-btn" onclick="showToast('🎥 Recording started')">⏺</div>
+        <div class="cam-icon-btn" onclick="takeSnapshot()">📷</div>
+        <div class="cam-icon-btn" onclick="flipCamera()">🔄</div>
         <div class="cam-icon-btn" onclick="showToast('🔦 Spotlight on')">💡</div>
       </div>
       <div class="cam-nav-arrows">
@@ -447,21 +458,86 @@
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById('screen-' + name).classList.add('active');
   }
-  function showCameraView() { document.getElementById('cameraOverlay').classList.add('active'); }
-  function hideCameraView() { document.getElementById('cameraOverlay').classList.remove('active'); }
+
+  // REAL CAMERA
+  let camStream = null;
+  let facingMode = 'environment';
+
+  async function startCamera() {
+    const video = document.getElementById('camVideo');
+    const loading = document.getElementById('camLoading');
+    const fallback = document.getElementById('camFallback');
+    if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+    loading.style.display = 'flex';
+    fallback.style.display = 'none';
+    video.style.display = 'block';
+    try {
+      camStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: facingMode, width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: false
+      });
+      video.srcObject = camStream;
+      video.onloadedmetadata = () => { loading.style.display = 'none'; };
+    } catch (err) {
+      loading.style.display = 'none';
+      video.style.display = 'none';
+      fallback.style.display = 'flex';
+      showToast('⚠️ Camera access denied');
+    }
+  }
+
+  function stopCamera() {
+    if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+    const video = document.getElementById('camVideo');
+    video.srcObject = null;
+    document.getElementById('camLoading').style.display = 'flex';
+  }
+
+  function flipCamera() {
+    facingMode = facingMode === 'environment' ? 'user' : 'environment';
+    showToast(facingMode === 'user' ? '🤳 Front camera' : '📷 Back camera');
+    startCamera();
+  }
+
+  function takeSnapshot() {
+    const video = document.getElementById('camVideo');
+    if (!camStream || !video.srcObject) { showToast('⚠️ No camera active'); return; }
+    const canvas = document.createElement('canvas');
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext('2d').drawImage(video, 0, 0);
+    const link = document.createElement('a');
+    link.download = 'zeno-snapshot.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('📷 Snapshot saved!');
+  }
+
+  function showCameraView() {
+    document.getElementById('cameraOverlay').classList.add('active');
+    startCamera();
+  }
+  function hideCameraView() {
+    document.getElementById('cameraOverlay').classList.remove('active');
+    stopCamera();
+  }
+
   function showConcept() { document.getElementById('conceptOverlay').classList.add('active'); }
   function hideConcept() { document.getElementById('conceptOverlay').classList.remove('active'); }
+
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg;
     t.classList.add('show');
     setTimeout(() => t.classList.remove('show'), 1800);
   }
+
   function pressDir(el, dir) {
     el.classList.add('pressed');
     showToast('ZENO moving ' + dir);
   }
   function releaseDir(el) { el.classList.remove('pressed'); }
+
   function ctrlAction(action) {
     showToast('⚡ ' + action);
     const map = {'Move Forward':1,'Turn Left':3,'Turn Right':5,'Move Back':7};
@@ -473,6 +549,7 @@
       setTimeout(() => dpAll[idx].classList.remove('pressed'), 400);
     }
   }
+
   function toggleSetting(row) {
     const toggle = row.querySelector('.toggle');
     if (!toggle) return;
@@ -481,6 +558,7 @@
     toggle.classList.toggle('off', isOn);
     showToast(row.querySelector('.setting-name').textContent + (isOn ? ' OFF' : ' ON'));
   }
+
   const zenoReplies = [
     "Understood. Executing now.",
     "Task received. On my way.",
@@ -491,6 +569,7 @@
     "Command confirmed. Battery at 82% — all systems go.",
     "Modular arm engaged. Precision grip active.",
   ];
+
   function sendChat() {
     const input = document.getElementById('chatInput');
     const val = input.value.trim();
