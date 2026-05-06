@@ -2,430 +2,513 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZENO — Figma Component Sheet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ZENO — AI Robot App</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg:        #080c10;
-    --surface:   #0d1117;
-    --panel:     #111820;
-    --border:    rgba(0,170,255,0.12);
-    --glow:      rgba(0,170,255,0.30);
-    --blue:      #00aaff;
-    --blue-dim:  rgba(0,170,255,0.08);
-    --blue-mid:  rgba(0,170,255,0.15);
-    --green:     #00e5a0;
-    --amber:     #ffaa00;
-    --red:       #ff4466;
-    --text:      #e8f0f8;
-    --text-dim:  rgba(232,240,248,0.50);
-    --text-muted:rgba(232,240,248,0.25);
+    --bg: #0a0e14;
+    --surface: #0d1219;
+    --panel: #111a24;
+    --panel2: #151f2b;
+    --border: rgba(255,255,255,0.07);
+    --blue: #00aaff;
+    --blue-dim: rgba(0,170,255,0.08);
+    --blue-mid: rgba(0,170,255,0.18);
+    --green: #00e676;
+    --text: #ddeeff;
+    --text-dim: rgba(221,238,255,0.55);
+    --text-muted: rgba(221,238,255,0.28);
     --mono: 'Share Tech Mono', monospace;
-    --dis:  'Rajdhani', sans-serif;
+    --dis: 'Rajdhani', sans-serif;
   }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body {
-    background: #050810;
-    color: var(--text);
-    font-family: var(--dis);
-    padding: 48px 40px 80px;
-  }
-  .page-header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 24px;
-    margin-bottom: 48px;
-  }
-  .page-title { font-size: 36px; font-weight: 700; letter-spacing: 0.22em; }
-  .page-title span { color: var(--blue); }
-  .page-sub { font-family: var(--mono); font-size: 10px; color: var(--text-muted); letter-spacing: 0.12em; margin-top: 4px; }
-  .token-strip { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-family: var(--mono); font-size: 9px; color: var(--text-muted); letter-spacing: 0.08em; }
-  .swatch-row { display: flex; gap: 6px; }
-  .swatch { width: 20px; height: 20px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.08); position: relative; }
-  .swatch::after { content: attr(data-hex); position: absolute; top: 24px; left: 50%; transform: translateX(-50%); font-size: 7px; white-space: nowrap; color: var(--text-muted); }
-  .section { margin-bottom: 56px; }
-  .section-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; color: var(--blue); text-transform: uppercase; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
-  .section-label::before { content: '//'; opacity: 0.5; }
-  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-  .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
-  .anno { font-family: var(--mono); font-size: 8px; color: var(--text-muted); letter-spacing: 0.1em; margin-top: 8px; text-align: center; }
-  .anno span { color: var(--blue); }
-  .component-wrap { display: flex; flex-direction: column; align-items: center; }
-  .color-card { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .color-block { width: 72px; height: 72px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.06); }
-  .color-name { font-family: var(--mono); font-size: 9px; color: var(--text-dim); letter-spacing: 0.08em; }
-  .color-hex { font-family: var(--mono); font-size: 9px; color: var(--text-muted); }
-  .type-row { display: flex; flex-direction: column; gap: 12px; }
-  .type-sample { display: flex; align-items: baseline; gap: 16px; }
-  .type-spec { font-family: var(--mono); font-size: 8px; color: var(--text-muted); min-width: 120px; }
-  .btn-primary { padding: 12px 24px; background: var(--blue); border: none; border-radius: 12px; color: #fff; font-family: var(--dis); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; cursor: pointer; box-shadow: 0 0 20px rgba(0,170,255,0.3); }
-  .btn-secondary { padding: 12px 24px; background: var(--blue-mid); border: 1px solid var(--glow); border-radius: 12px; color: var(--blue); font-family: var(--dis); font-size: 13px; font-weight: 600; letter-spacing: 0.12em; cursor: pointer; }
-  .btn-ghost { padding: 12px 24px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; color: var(--text-dim); font-family: var(--dis); font-size: 13px; font-weight: 500; letter-spacing: 0.12em; cursor: pointer; }
-  .btn-danger { padding: 12px 24px; background: rgba(255,68,102,0.1); border: 1px solid rgba(255,68,102,0.3); border-radius: 12px; color: var(--red); font-family: var(--dis); font-size: 13px; font-weight: 600; letter-spacing: 0.12em; cursor: pointer; }
-  .btn-icon { width: 44px; height: 44px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--blue); cursor: pointer; }
-  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; }
-  .pill-green { background: rgba(0,229,160,0.08); border: 1px solid rgba(0,229,160,0.2); color: var(--green); }
-  .pill-blue  { background: var(--blue-dim); border: 1px solid var(--glow); color: var(--blue); }
-  .pill-amber { background: rgba(255,170,0,0.08); border: 1px solid rgba(255,170,0,0.2); color: var(--amber); }
-  .pill-red   { background: rgba(255,68,102,0.08); border: 1px solid rgba(255,68,102,0.2); color: var(--red); }
-  .pill-dot { width: 6px; height: 6px; border-radius: 50%; }
-  .pill-dot.g { background: var(--green); }
-  .pill-dot.b { background: var(--blue); }
-  .pill-dot.a { background: var(--amber); }
-  .pill-dot.r { background: var(--red); }
-  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px; position: relative; overflow: hidden; }
-  .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(0,170,255,0.3), transparent); }
-  .card-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; color: var(--text-muted); text-transform: uppercase; margin-bottom: 12px; }
-  .stat-card { width: 140px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px 14px; }
-  .stat-icon { font-size: 20px; margin-bottom: 10px; }
-  .stat-val { font-size: 24px; font-weight: 700; color: var(--text); line-height: 1; }
-  .stat-lbl { font-family: var(--mono); font-size: 9px; color: var(--text-muted); letter-spacing: 0.12em; margin-top: 5px; }
-  .info-card { width: 220px; }
-  .info-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
-  .info-row:last-child { border-bottom: none; }
-  .ir-label { font-size: 11px; color: var(--text-dim); }
-  .ir-val { font-family: var(--mono); font-size: 11px; color: var(--text); }
-  .ir-val.g { color: var(--green); }
-  .ir-val.a { color: var(--amber); }
-  .ir-val.b { color: var(--blue); }
-  .feed-card { width: 300px; }
-  .feed-item { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
-  .feed-item:last-child { border-bottom: none; }
-  .feed-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
-  .fd-b { background: var(--blue); box-shadow: 0 0 6px rgba(0,170,255,0.5); }
-  .fd-g { background: var(--green); box-shadow: 0 0 6px rgba(0,229,160,0.5); }
-  .fd-a { background: var(--amber); box-shadow: 0 0 6px rgba(255,170,0,0.5); }
-  .feed-msg { font-size: 11px; color: var(--text-dim); line-height: 1.4; }
-  .feed-time { font-family: var(--mono); font-size: 8px; color: var(--text-muted); margin-top: 3px; }
-  .battery-ring { position: relative; width: 100px; height: 100px; }
-  .battery-ring svg { transform: rotate(-90deg); }
-  .ring-track { fill: none; stroke: rgba(0,170,255,0.08); stroke-width: 8; }
-  .ring-fill { fill: none; stroke: var(--blue); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 251; stroke-dashoffset: calc(251 - (251 * 82 / 100)); filter: drop-shadow(0 0 6px rgba(0,170,255,0.5)); }
-  .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .ring-pct { font-size: 24px; font-weight: 700; line-height: 1; }
-  .ring-unit { font-family: var(--mono); font-size: 9px; color: var(--text-muted); margin-top: 2px; }
-  .dpad { display: grid; grid-template-columns: 56px 56px 56px; grid-template-rows: 56px 56px 56px; gap: 6px; }
-  .dp { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--blue); }
-  .dp.center { background: var(--blue-dim); border-color: var(--glow); }
-  .dp.empty { background: transparent; border: none; }
-  .dp.pressed { background: var(--blue-mid); border-color: var(--glow); box-shadow: 0 0 14px rgba(0,170,255,0.2); }
-  .input-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; display: flex; align-items: center; gap: 10px; width: 280px; }
-  .input-wrap.focused { border-color: var(--glow); box-shadow: 0 0 12px rgba(0,170,255,0.08); }
-  .fake-input { flex: 1; font-family: var(--dis); font-size: 13px; color: var(--text-muted); }
-  .fake-input.has-text { color: var(--text); }
-  .slider-wrap { display: flex; align-items: center; gap: 12px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; width: 280px; }
-  .slider-lbl { font-family: var(--mono); font-size: 9px; color: var(--text-muted); letter-spacing: 0.1em; white-space: nowrap; }
-  .slider-track { flex: 1; height: 3px; background: rgba(0,170,255,0.12); border-radius: 2px; position: relative; }
-  .slider-fill { width: 45%; height: 100%; background: var(--blue); border-radius: 2px; }
-  .slider-thumb { position: absolute; top: 50%; right: 55%; transform: translate(50%,-50%); width: 14px; height: 14px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 8px rgba(0,170,255,0.5); }
-  .slider-val { font-family: var(--mono); font-size: 11px; color: var(--blue); min-width: 28px; text-align: right; }
-  .bubble-wrap { display: flex; flex-direction: column; gap: 10px; width: 300px; }
-  .msg { display: flex; gap: 8px; max-width: 88%; }
-  .msg.user { align-self: flex-end; flex-direction: row-reverse; }
-  .msg-av { width: 28px; height: 28px; border-radius: 8px; background: var(--blue-dim); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; margin-top: 2px; }
-  .msg.user .msg-av { background: rgba(0,229,160,0.08); border-color: rgba(0,229,160,0.2); }
-  .bubble { background: rgba(0,170,255,0.04); border: 1px solid var(--glow); border-radius: 12px; padding: 9px 12px; font-size: 12px; color: var(--text-dim); line-height: 1.5; }
-  .msg.user .bubble { background: rgba(0,229,160,0.04); border-color: rgba(0,229,160,0.2); color: var(--text); }
-  .btime { font-family: var(--mono); font-size: 8px; color: var(--text-muted); margin-top: 4px; }
-  .msg.user .btime { text-align: right; }
-  .typing { display: flex; gap: 4px; align-items: center; padding: 4px 2px; }
-  .td { width: 5px; height: 5px; border-radius: 50%; background: var(--blue); animation: tb 1.2s ease-in-out infinite; }
-  .td:nth-child(2) { animation-delay: 0.2s; }
-  .td:nth-child(3) { animation-delay: 0.4s; }
-  @keyframes tb { 0%,60%,100% { transform:translateY(0); opacity:0.4; } 30% { transform:translateY(-5px); opacity:1; } }
-  .bottom-nav { width: 390px; background: var(--surface); border-top: 1px solid var(--border); display: flex; padding: 10px 0 16px; }
-  .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; font-family: var(--mono); font-size: 8px; letter-spacing: 0.08em; color: var(--text-muted); cursor: pointer; }
-  .nav-item.active { color: var(--blue); }
-  .nav-icon { font-size: 18px; }
-  .mode-row { display: flex; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 4px; }
-  .mode-btn { flex: 1; padding: 9px 8px; text-align: center; font-family: var(--dis); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: var(--text-muted); border-radius: 8px; cursor: pointer; }
-  .mode-btn.active { background: var(--blue-mid); border: 1px solid var(--glow); color: var(--blue); }
-  .status-bar-comp { width: 390px; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
-  .sb-time { font-family: var(--mono); font-size: 12px; color: var(--text); }
-  .sb-right { display: flex; gap: 10px; align-items: center; font-family: var(--mono); font-size: 10px; color: var(--text-dim); }
-  .app-header-comp { width: 390px; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
-  .logo-wrap { display: flex; align-items: center; gap: 10px; }
-  .logo-box { width: 36px; height: 36px; border-radius: 10px; background: var(--blue-dim); border: 1px solid var(--glow); display: flex; align-items: center; justify-content: center; }
-  .logo-name { font-size: 24px; font-weight: 700; letter-spacing: 0.18em; }
-  .logo-name em { color: var(--blue); font-style: normal; }
-  .tab-bar { width: 390px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 4px; display: flex; position: relative; }
-  .tab-ind { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(33.33% - 3px); background: var(--blue-mid); border: 1px solid var(--glow); border-radius: 10px; box-shadow: 0 0 12px rgba(0,170,255,0.15); }
-  .tab-item { flex: 1; padding: 9px 4px; text-align: center; font-family: var(--dis); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; position: relative; z-index: 1; }
-  .tab-item.active { color: var(--blue); }
-  .tab-item:not(.active) { color: var(--text-muted); }
-  .chips-row { display: flex; gap: 6px; flex-wrap: wrap; }
-  .chip { padding: 6px 12px; background: var(--panel); border: 1px solid var(--border); border-radius: 20px; font-family: var(--mono); font-size: 9px; color: var(--text-dim); letter-spacing: 0.06em; }
-  .chip.active { background: var(--blue-dim); border-color: var(--glow); color: var(--blue); }
-  .screens-row { display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start; }
-  .screen-frame { width: 390px; background: var(--bg); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; box-shadow: 0 0 40px rgba(0,0,0,0.6), 0 0 1px rgba(0,170,255,0.2); }
-  .screen-inner { padding: 16px; }
-  .screen-title { font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; color: var(--blue); text-align: center; padding: 10px 0 14px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
-  .gap-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
-  .grid-spec { width: 390px; position: relative; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px 12px; overflow: hidden; }
-  .grid-margin { position: absolute; top: 0; bottom: 0; width: 12px; background: rgba(255,170,0,0.06); border: 1px dashed rgba(255,170,0,0.2); }
-  .grid-label { font-family: var(--mono); font-size: 9px; color: var(--text-muted); line-height: 1.8; letter-spacing: 0.08em; }
-  .grid-label strong { color: var(--blue); }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
+  body { background:#06090d; display:flex; align-items:center; justify-content:center; min-height:100vh; font-family:var(--dis); }
+  .phone { width:360px; height:720px; background:var(--bg); border-radius:36px; overflow:hidden; position:relative; box-shadow:0 0 0 1px rgba(255,255,255,0.08),0 40px 80px rgba(0,0,0,0.8),0 0 60px rgba(0,170,255,0.05); }
+  .screen { position:absolute; inset:0; display:flex; flex-direction:column; opacity:0; pointer-events:none; transition:opacity 0.25s ease; }
+  .screen.active { opacity:1; pointer-events:all; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; padding:18px 20px 12px; flex-shrink:0; }
+  .logo { font-size:22px; font-weight:700; letter-spacing:0.2em; color:var(--text); }
+  .online-dot { display:flex; align-items:center; gap:6px; font-family:var(--mono); font-size:9px; color:var(--green); letter-spacing:0.06em; }
+  .dot { width:7px; height:7px; border-radius:50%; background:var(--green); animation:blink 2s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  .bottomnav { display:flex; background:var(--surface); border-top:1px solid var(--border); padding:10px 0 14px; flex-shrink:0; }
+  .nav-btn { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; padding:4px 0; transition:all 0.15s; }
+  .nav-icon { width:26px; height:26px; display:flex; align-items:center; justify-content:center; border-radius:8px; transition:all 0.15s; }
+  .nav-btn.active .nav-icon { background:var(--blue-mid); }
+  .nav-label { font-family:var(--mono); font-size:8px; letter-spacing:0.06em; color:var(--text-muted); transition:color 0.15s; }
+  .nav-btn.active .nav-label { color:var(--blue); }
+  .nav-btn:active .nav-icon { transform:scale(0.9); }
+  .screen-footer-label { text-align:center; font-family:var(--mono); font-size:9px; letter-spacing:0.2em; color:var(--text-muted); padding:6px 0 2px; flex-shrink:0; }
+
+  /* DASHBOARD */
+  #screen-home .content { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 24px 12px; gap:20px; }
+  .battery-wrap { position:relative; width:160px; height:160px; }
+  .battery-wrap svg { transform:rotate(-90deg); }
+  .r-track { fill:none; stroke:rgba(0,170,255,0.1); stroke-width:10; }
+  .r-fill { fill:none; stroke:url(#battGrad); stroke-width:10; stroke-linecap:round; stroke-dasharray:440; stroke-dashoffset:calc(440-(440*0.82)); filter:drop-shadow(0 0 8px rgba(0,230,118,0.4)); }
+  .battery-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .batt-pct { font-size:42px; font-weight:700; color:var(--text); line-height:1; }
+  .batt-lbl { font-family:var(--mono); font-size:9px; color:var(--text-muted); letter-spacing:0.12em; margin-top:4px; }
+  .status-row { display:flex; gap:12px; width:100%; }
+  .status-card { flex:1; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:14px 12px; }
+  .sc-label { font-family:var(--mono); font-size:8px; color:var(--text-muted); letter-spacing:0.1em; margin-bottom:6px; }
+  .sc-value { font-size:14px; font-weight:600; color:var(--text); letter-spacing:0.05em; }
+  .sc-value.green { color:var(--green); }
+  .sc-value.blue { color:var(--blue); }
+
+  /* CONTROL */
+  #screen-control .content { flex:1; display:flex; padding:8px 20px 12px; gap:16px; }
+  .dpad-side { display:flex; align-items:center; justify-content:center; flex:1; }
+  .dpad { display:grid; grid-template-columns:60px 60px 60px; grid-template-rows:60px 60px 60px; gap:4px; }
+  .dp { background:var(--panel); border:1px solid var(--border); border-radius:12px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--text-dim); font-size:20px; transition:all 0.12s; }
+  .dp:active, .dp.pressed { background:var(--blue-mid); border-color:rgba(0,170,255,0.4); color:var(--blue); transform:scale(0.93); }
+  .dp.empty { background:transparent; border:none; cursor:default; }
+  .dp.center { background:var(--panel2); cursor:default; }
+  .ctrl-btns { display:flex; flex-direction:column; justify-content:center; gap:10px; flex:1; }
+  .ctrl-btn { padding:12px 16px; border-radius:10px; font-family:var(--dis); font-size:13px; font-weight:600; letter-spacing:0.08em; cursor:pointer; text-align:center; transition:all 0.15s; border:none; }
+  .ctrl-btn.primary { background:var(--blue); color:#fff; box-shadow:0 0 16px rgba(0,170,255,0.3); }
+  .ctrl-btn.secondary { background:var(--panel); border:1px solid var(--border); color:var(--text-dim); }
+  .ctrl-btn:active { transform:scale(0.95); opacity:0.85; }
+
+  /* CHAT */
+  #screen-chat .content { flex:1; display:flex; flex-direction:column; padding:0 16px 10px; overflow:hidden; }
+  .chat-window { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:10px; padding:4px 0 8px; scrollbar-width:none; }
+  .chat-window::-webkit-scrollbar { display:none; }
+  .msg-row { display:flex; flex-direction:column; gap:2px; }
+  .msg-sender { font-family:var(--mono); font-size:9px; color:var(--blue); letter-spacing:0.06em; margin-bottom:3px; }
+  .msg-row.user .msg-sender { color:var(--text-muted); text-align:right; }
+  .bubble { max-width:75%; padding:9px 13px; border-radius:12px; font-size:12px; line-height:1.5; }
+  .msg-row.zeno .bubble { background:var(--panel); border:1px solid var(--border); color:var(--text-dim); align-self:flex-start; }
+  .msg-row.user .bubble { background:var(--blue-mid); border:1px solid rgba(0,170,255,0.25); color:var(--text); align-self:flex-end; }
+  .msg-row.user { align-items:flex-end; }
+  .typing-bubble { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:10px 14px; display:inline-flex; gap:4px; align-items:center; align-self:flex-start; }
+  .td { width:5px; height:5px; border-radius:50%; background:var(--blue); animation:tb 1.2s ease-in-out infinite; }
+  .td:nth-child(2){animation-delay:0.2s} .td:nth-child(3){animation-delay:0.4s}
+  @keyframes tb{0%,60%,100%{transform:translateY(0);opacity:0.35}30%{transform:translateY(-5px);opacity:1}}
+  .chat-input-row { display:flex; gap:8px; align-items:center; padding-top:8px; border-top:1px solid var(--border); }
+  .chat-input { flex:1; background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:10px 14px; color:var(--text); font-family:var(--dis); font-size:12px; outline:none; transition:border-color 0.2s; }
+  .chat-input:focus { border-color:rgba(0,170,255,0.35); }
+  .chat-input::placeholder { color:var(--text-muted); }
+  .send-btn { width:38px; height:38px; background:var(--blue); border:none; border-radius:10px; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 0 12px rgba(0,170,255,0.3); flex-shrink:0; transition:all 0.15s; }
+  .send-btn:active { transform:scale(0.92); }
+
+  /* SETTINGS */
+  #screen-settings .content { flex:1; padding:8px 20px 12px; display:flex; flex-direction:column; gap:10px; overflow-y:auto; scrollbar-width:none; }
+  .setting-group-label { font-family:var(--mono); font-size:9px; color:var(--text-muted); letter-spacing:0.15em; text-transform:uppercase; margin-top:6px; margin-bottom:2px; }
+  .setting-row { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; transition:all 0.15s; }
+  .setting-row:active { background:var(--panel2); }
+  .setting-left { display:flex; flex-direction:column; gap:3px; }
+  .setting-name { font-size:13px; font-weight:600; color:var(--text); letter-spacing:0.05em; }
+  .setting-sub { font-family:var(--mono); font-size:9px; color:var(--text-muted); }
+  .toggle { width:42px; height:24px; border-radius:12px; position:relative; cursor:pointer; transition:background 0.2s; flex-shrink:0; }
+  .toggle.on { background:var(--blue); }
+  .toggle.off { background:rgba(255,255,255,0.1); }
+  .toggle-knob { position:absolute; top:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:left 0.2s; box-shadow:0 1px 4px rgba(0,0,0,0.3); }
+  .toggle.on .toggle-knob { left:21px; }
+  .toggle.off .toggle-knob { left:3px; }
+  .chevron { color:var(--text-muted); font-size:14px; }
+
+  /* CAMERA OVERLAY */
+  .camera-overlay { position:absolute; inset:0; background:var(--bg); z-index:10; display:flex; flex-direction:column; opacity:0; pointer-events:none; transition:opacity 0.25s; }
+  .camera-overlay.active { opacity:1; pointer-events:all; }
+  .cam-topbar { display:flex; align-items:center; justify-content:space-between; padding:18px 20px 12px; }
+  .cam-back { width:32px; height:32px; background:var(--panel); border:1px solid var(--border); border-radius:8px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--text-dim); font-size:16px; transition:all 0.15s; }
+  .cam-back:active { background:var(--panel2); transform:scale(0.92); }
+  .cam-dots { display:flex; gap:8px; }
+  .cam-dot { width:10px; height:10px; border-radius:50%; background:var(--panel); border:1px solid var(--border); cursor:pointer; transition:all 0.15s; }
+  .cam-dot.active { background:var(--blue); border-color:var(--blue); }
+  .cam-feed { flex:1; margin:0 16px; border-radius:16px; overflow:hidden; position:relative; background:#1a2535; }
+  .cam-feed-fake { width:100%; height:100%; background:linear-gradient(180deg,#2a3a4a 0%,#1e2d3d 40%,#2d3d2d 40%,#1a2a1a 100%); position:relative; overflow:hidden; }
+  .cam-window { position:absolute; top:8%; left:12%; width:28%; height:38%; background:linear-gradient(135deg,#a0c8e8,#d0e8f8,#b0d0f0); border-radius:4px; border:3px solid #3a4a5a; }
+  .cam-sofa { position:absolute; bottom:20%; left:50%; transform:translateX(-50%); width:70%; height:25%; background:#4a5a6a; border-radius:8px 8px 0 0; }
+  .cam-sofa::before { content:''; position:absolute; bottom:100%; left:5%; right:5%; height:35%; background:#5a6a7a; border-radius:6px 6px 0 0; }
+  .cam-table { position:absolute; bottom:18%; left:50%; transform:translateX(-50%); width:40%; height:6%; background:#6a5040; border-radius:4px; }
+  .cam-controls { display:flex; align-items:center; justify-content:space-between; padding:12px 20px; gap:10px; }
+  .cam-icon-btn { width:36px; height:36px; background:var(--panel); border:1px solid var(--border); border-radius:10px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--text-muted); font-size:14px; transition:all 0.15s; }
+  .cam-icon-btn:active { background:var(--panel2); transform:scale(0.9); color:var(--blue); }
+  .cam-nav-arrows { display:grid; grid-template-columns:30px 30px 30px; grid-template-rows:30px 30px 30px; gap:3px; }
+  .cam-arrow { background:var(--panel); border:1px solid var(--border); border-radius:6px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--text-dim); font-size:11px; transition:all 0.12s; }
+  .cam-arrow:active { background:var(--blue-mid); color:var(--blue); transform:scale(0.9); }
+  .cam-arrow.empty { background:transparent; border:none; cursor:default; }
+  .cam-arrow.cam-center { background:var(--panel2); cursor:default; }
+  .cam-footer-label { text-align:center; font-family:var(--mono); font-size:9px; letter-spacing:0.2em; color:var(--text-muted); padding:4px 0 10px; }
+
+  /* CONCEPT OVERLAY */
+  .concept-body { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:30px 32px; }
+  .concept-tag { font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--blue); margin-bottom:20px; align-self:flex-start; }
+  .concept-text { font-size:18px; font-weight:500; color:var(--text); line-height:1.6; margin-bottom:48px; align-self:flex-start; }
+  .zeno-big-logo { display:flex; flex-direction:column; align-items:center; gap:16px; margin-bottom:48px; }
+  .z-mark { width:80px; height:80px; border-radius:20px; background:var(--panel); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; }
+  .z-mark span { font-size:48px; font-weight:700; color:var(--text); letter-spacing:-2px; }
+  .zeno-wordmark { font-size:28px; font-weight:700; letter-spacing:0.3em; color:var(--text); }
+  .concept-tagline { font-family:var(--mono); font-size:10px; letter-spacing:0.18em; color:var(--text-muted); text-align:center; }
+  .concept-back-btn { margin:0 20px 20px; padding:14px; background:var(--blue-mid); border:1px solid rgba(0,170,255,0.3); border-radius:12px; text-align:center; font-family:var(--dis); font-size:13px; font-weight:600; letter-spacing:0.1em; color:var(--blue); cursor:pointer; transition:all 0.15s; flex-shrink:0; }
+  .concept-back-btn:active { transform:scale(0.97); }
+
+  /* TOAST */
+  .toast { position:absolute; top:70px; left:50%; transform:translateX(-50%) translateY(-10px); background:rgba(0,170,255,0.15); border:1px solid rgba(0,170,255,0.4); border-radius:10px; padding:8px 16px; font-family:var(--mono); font-size:9px; color:var(--blue); letter-spacing:0.08em; white-space:nowrap; opacity:0; transition:all 0.3s; pointer-events:none; z-index:100; }
+  .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
 
-<div class="page-header">
-  <div>
-    <div class="page-title">ZEN<span>O</span> <span style="font-weight:300;font-size:20px;color:var(--text-muted);letter-spacing:0.1em;">FIGMA COMPONENT SHEET</span></div>
-    <div class="page-sub">// UI KIT · v1.0 · All components, states, tokens</div>
-  </div>
-  <div class="token-strip">
-    <div class="swatch-row">
-      <div class="swatch" style="background:#080c10" data-hex="#080C10"></div>
-      <div class="swatch" style="background:#0d1117" data-hex="#0D1117"></div>
-      <div class="swatch" style="background:#111820" data-hex="#111820"></div>
-      <div class="swatch" style="background:#00aaff" data-hex="#00AAFF"></div>
-      <div class="swatch" style="background:#00e5a0" data-hex="#00E5A0"></div>
-      <div class="swatch" style="background:#ffaa00" data-hex="#FFAA00"></div>
-      <div class="swatch" style="background:#ff4466" data-hex="#FF4466"></div>
-    </div>
-    <div style="margin-top:18px">Rajdhani · Share Tech Mono · 390px canvas</div>
-  </div>
-</div>
+<div class="phone">
+  <div class="toast" id="toast"></div>
 
-<div class="section">
-  <div class="section-label">01 Color Tokens</div>
-  <div class="row">
-    <div class="color-card"><div class="color-block" style="background:#080c10"></div><div class="color-name">BG</div><div class="color-hex">#080C10</div></div>
-    <div class="color-card"><div class="color-block" style="background:#0d1117"></div><div class="color-name">SURFACE</div><div class="color-hex">#0D1117</div></div>
-    <div class="color-card"><div class="color-block" style="background:#111820"></div><div class="color-name">PANEL</div><div class="color-hex">#111820</div></div>
-    <div class="color-card"><div class="color-block" style="background:#00aaff;box-shadow:0 0 16px rgba(0,170,255,0.4)"></div><div class="color-name">BLUE</div><div class="color-hex">#00AAFF</div></div>
-    <div class="color-card"><div class="color-block" style="background:rgba(0,170,255,0.08);border:1px solid rgba(0,170,255,0.2)"></div><div class="color-name">BLUE DIM</div><div class="color-hex">8% opacity</div></div>
-    <div class="color-card"><div class="color-block" style="background:rgba(0,170,255,0.15);border:1px solid rgba(0,170,255,0.3)"></div><div class="color-name">BLUE MID</div><div class="color-hex">15% opacity</div></div>
-    <div class="color-card"><div class="color-block" style="background:#00e5a0;box-shadow:0 0 16px rgba(0,229,160,0.4)"></div><div class="color-name">GREEN</div><div class="color-hex">#00E5A0</div></div>
-    <div class="color-card"><div class="color-block" style="background:#ffaa00;box-shadow:0 0 16px rgba(255,170,0,0.4)"></div><div class="color-name">AMBER</div><div class="color-hex">#FFAA00</div></div>
-    <div class="color-card"><div class="color-block" style="background:#ff4466;box-shadow:0 0 16px rgba(255,68,102,0.4)"></div><div class="color-name">RED</div><div class="color-hex">#FF4466</div></div>
-    <div class="color-card"><div class="color-block" style="background:#e8f0f8"></div><div class="color-name">TEXT</div><div class="color-hex">#E8F0F8</div></div>
-    <div class="color-card"><div class="color-block" style="background:rgba(232,240,248,0.5)"></div><div class="color-name">TEXT DIM</div><div class="color-hex">50% opacity</div></div>
-    <div class="color-card"><div class="color-block" style="background:rgba(232,240,248,0.25)"></div><div class="color-name">TEXT MUTED</div><div class="color-hex">25% opacity</div></div>
-  </div>
-</div>
-
-<div class="section">
-  <div class="section-label">02 Typography</div>
-  <div class="type-row">
-    <div class="type-sample"><div class="type-spec">Display H1 · Rajdhani 700 · 36px · 0.22em</div><div style="font-family:var(--dis);font-size:36px;font-weight:700;letter-spacing:0.22em">ZENO</div></div>
-    <div class="type-sample"><div class="type-spec">Display H2 · Rajdhani 700 · 24px · 0.18em</div><div style="font-family:var(--dis);font-size:24px;font-weight:700;letter-spacing:0.18em">AI CONTROL SYSTEM</div></div>
-    <div class="type-sample"><div class="type-spec">Display H3 · Rajdhani 600 · 18px · 0.12em</div><div style="font-family:var(--dis);font-size:18px;font-weight:600;letter-spacing:0.12em">Dashboard Overview</div></div>
-    <div class="type-sample"><div class="type-spec">Body · Rajdhani 400 · 13px · 0.03em</div><div style="font-family:var(--dis);font-size:13px;color:var(--text-dim)">Give ZENO a command to execute</div></div>
-    <div class="type-sample"><div class="type-spec">Mono Label · Share Tech Mono · 9px · 0.15em</div><div style="font-family:var(--mono);font-size:9px;letter-spacing:0.15em;color:var(--text-muted)">// POWER_STATUS · BATTERY · CORE_TEMP</div></div>
-    <div class="type-sample"><div class="type-spec">Mono Data · Share Tech Mono · 11px · 0.08em</div><div style="font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:var(--blue)">09:41 · 82% · 32°C · 6km/h</div></div>
-  </div>
-</div>
-
-<div class="section">
-  <div class="section-label">03 Buttons</div>
-  <div class="row">
-    <div class="component-wrap"><button class="btn-primary">SEND COMMAND</button><div class="anno">Primary · <span>#00AAFF</span> · r12 · glow shadow</div></div>
-    <div class="component-wrap"><button class="btn-secondary">CONFIRM</button><div class="anno">Secondary · <span>Blue Mid</span> · r12</div></div>
-    <div class="component-wrap"><button class="btn-ghost">CANCEL</button><div class="anno">Ghost · <span>Panel</span> · r12</div></div>
-    <div class="component-wrap"><button class="btn-danger">STOP</button><div class="anno">Danger · <span>#FF4466</span> · r12</div></div>
-    <div class="component-wrap">
-      <div class="btn-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 14V4M5 8l4-4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-      <div class="anno">Icon · <span>44×44px</span> · r12</div>
+  <!-- DASHBOARD -->
+  <div class="screen active" id="screen-home">
+    <div class="topbar">
+      <div class="logo">ZENO</div>
+      <div class="online-dot"><div class="dot"></div>Online</div>
     </div>
-  </div>
-</div>
-
-<div class="section">
-  <div class="section-label">04 Status Pills</div>
-  <div class="row">
-    <div class="component-wrap"><div class="pill pill-green"><span class="pill-dot g"></span>ONLINE</div><div class="anno">Online · <span>#00E5A0</span></div></div>
-    <div class="component-wrap"><div class="pill pill-blue"><span class="pill-dot b"></span>ACTIVE</div><div class="anno">Active · <span>#00AAFF</span></div></div>
-    <div class="component-wrap"><div class="pill pill-amber"><span class="pill-dot a"></span>CHARGING</div><div class="anno">Warning · <span>#FFAA00</span></div></div>
-    <div class="component-wrap"><div class="pill pill-red"><span class="pill-dot r"></span>OFFLINE</div><div class="anno">Error · <span>#FF4466</span></div></div>
-  </div>
-</div>
-
-<div class="section">
-  <div class="section-label">05 Cards</div>
-  <div class="gap-row">
-    <div class="component-wrap">
-      <div class="gap-row">
-        <div class="stat-card"><div class="stat-icon">🌡️</div><div class="stat-val">32°C</div><div class="stat-lbl">CORE TEMP</div></div>
-        <div class="stat-card"><div class="stat-icon">⚡</div><div class="stat-val">3.2 km/h</div><div class="stat-lbl">SPEED</div></div>
-        <div class="stat-card"><div class="stat-icon">👁️</div><div class="stat-val">360°</div><div class="stat-lbl">VISION</div></div>
-        <div class="stat-card"><div class="stat-icon">🔗</div><div class="stat-val">14ms</div><div class="stat-lbl">LATENCY</div></div>
-      </div>
-      <div class="anno">Stat Cards · <span>140px</span> · r14</div>
-    </div>
-    <div class="component-wrap">
-      <div class="card info-card">
-        <div class="card-label">// Battery Info</div>
-        <div class="info-row"><span class="ir-label">Status</span><span class="ir-val g">Active</span></div>
-        <div class="info-row"><span class="ir-label">Est. Range</span><span class="ir-val">6.5 hrs</span></div>
-        <div class="info-row"><span class="ir-label">Charge Rate</span><span class="ir-val a">—</span></div>
-        <div class="info-row"><span class="ir-label">Mode</span><span class="ir-val b">Assist</span></div>
-      </div>
-      <div class="anno">Info Card · <span>top glow line</span></div>
-    </div>
-    <div class="component-wrap">
-      <div class="card feed-card">
-        <div class="card-label">// Activity Log</div>
-        <div class="feed-item"><div class="feed-dot fd-g"></div><div><div class="feed-msg">Object detected — book retrieved</div><div class="feed-time">2 min ago · VISION_CORE</div></div></div>
-        <div class="feed-item"><div class="feed-dot fd-b"></div><div><div class="feed-msg">Navigation complete — living room</div><div class="feed-time">5 min ago · MOBILITY</div></div></div>
-        <div class="feed-item"><div class="feed-dot fd-a"></div><div><div class="feed-msg">Learning update — +0.4% accuracy</div><div class="feed-time">18 min ago · AI_CORE</div></div></div>
-      </div>
-      <div class="anno">Activity Feed · <span>colored dots</span></div>
-    </div>
-  </div>
-</div>
-
-<div class="section">
-  <div class="section-label">06 Battery Ring States</div>
-  <div class="gap-row">
-    <div class="component-wrap">
-      <div class="battery-ring"><svg width="100" height="100" viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="40"/><circle class="ring-fill" cx="50" cy="50" r="40"/></svg><div class="ring-center"><div class="ring-pct">82</div><div class="ring-unit">BATTERY</div></div></div>
-      <div class="anno">82% · <span>Blue</span></div>
-    </div>
-    <div class="component-wrap">
-      <div class="battery-ring"><svg width="100" height="100" viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="40"/><circle class="ring-fill" cx="50" cy="50" r="40" style="stroke:#00e5a0;filter:drop-shadow(0 0 6px rgba(0,229,160,0.5));stroke-dashoffset:calc(251-(251*35/100))"/></svg><div class="ring-center"><div class="ring-pct" style="color:var(--green)">35</div><div class="ring-unit">BATTERY</div></div></div>
-      <div class="anno">35% · <span>Green</span></div>
-    </div>
-    <div class="component-wrap">
-      <div class="battery-ring"><svg width="100" height="100" viewBox="0 0 100 100"><circle class="ring-track" cx="50" cy="50" r="40"/><circle class="ring-fill" cx="50" cy="50" r="40" style="stroke:#ff4466;filter:drop-shadow(0 0 6px rgba(255,68,102,0.5));stroke-dashoffset:calc(251-(251*12/100))"/></svg><div class="ring-center"><div class="ring-pct" style="color:var(--red)">12</div><div class="ring-unit">BATTERY</div></div></div>
-      <div class="anno">12% · <span>Red/Critical</span></div>
-    </div>
-  </div>
-</div>
-
-<div class="section">
-  <div class="section-label">07 D-Pad States</div>
-  <div class="gap-row">
-    <div class="component-wrap">
-      <div class="dpad">
-        <div class="dp empty"></div>
-        <div class="dp"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 15V5M6 9l4-4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-        <div class="dp empty"></div>
-        <div class="dp"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M15 10H5M9 6l-4 4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-        <div class="dp center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="2.5" stroke="#00aaff" stroke-width="1.5"/><circle cx="7" cy="7" r="5.5" stroke="#00aaff" stroke-width="1" opacity="0.3"/></svg></div>
-        <div class="dp"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 10h10M11 6l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-        <div class="dp empty"></div>
-        <div class="dp"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 5v10M14 11l-4 4-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-        <div class="dp empty"></div>
-      </div>
-      <div class="anno">Default · <span>56×56px</span> · 6px gap</div>
-    </div>
-    <div class="component-wrap">
-      <div class="dpad">
-        <div class="dp empty"></div>
-        <div class="dp pressed"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 15V5M6 9l4-4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-        <div class="dp empty"></div>
-        <div class="dp"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M15 10H5M9 6l-4 4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-        <div class="dp center"></div>
-        <div class="dp"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 10h10M11 6l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-        <div class="dp empty"></div>
-        <div class="dp"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 5v10M14 11l-4 4-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-        <div class="dp empty"></div>
-      </div>
-      <div class="anno">Pressed UP · <span>Blue Mid + glow</span></div>
-    </div>
-  </div>
-</div>
-
-<div class="section">
-  <div class="section-label">08 Inputs & Sliders</div>
-  <div class="gap-row">
-    <div class="component-wrap">
-      <div class="input-wrap"><div class="fake-input">Give ZENO a command…</div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="color:var(--text-muted)"><rect x="5" y="1" width="6" height="9" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M2 7.5A6 6 0 0014 7.5M8 13.5v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-      <div class="anno">Default · <span>border dim</span></div>
-    </div>
-    <div class="component-wrap">
-      <div class="input-wrap focused"><div class="fake-input has-text">Navigate to kitchen</div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="color:var(--blue)"><rect x="5" y="1" width="6" height="9" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M2 7.5A6 6 0 0014 7.5M8 13.5v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-      <div class="anno">Focused · <span>border glow</span></div>
-    </div>
-    <div class="component-wrap">
-      <div class="slider-wrap"><span class="slider-lbl">MAX SPD</span><div class="slider-track"><div class="slider-fill"></div><div class="slider-thumb"></div></div><span class="slider-val">2.5</span></div>
-      <div class="anno">Slider · <span>3px track · 14px thumb</span></div>
-    </div>
-  </div>
-</div>
-
-<div class="section">
-  <div class="section-label">09 Chat Bubbles</div>
-  <div class="gap-row">
-    <div class="component-wrap">
-      <div class="bubble-wrap" style="background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px;">
-        <div class="msg zeno" style="max-width:88%"><div class="msg-av">Z</div><div><div class="bubble">Hello! I'm ZENO. What would you like me to do?</div><div class="btime">09:38</div></div></div>
-        <div class="msg user" style="align-self:flex-end;flex-direction:row-reverse;max-width:88%"><div class="msg-av">👤</div><div><div class="bubble" style="background:rgba(0,229,160,0.04);border-color:rgba(0,229,160,0.2);color:var(--text)">Go to the living room</div><div class="btime" style="text-align:right">09:39</div></div></div>
-        <div class="msg zeno" style="max-width:88%"><div class="msg-av">Z</div><div><div class="bubble"><div class="typing"><div class="td"></div><div class="td"></div><div class="td"></div></div></div></div></div>
-      </div>
-      <div class="anno">Chat · <span>ZENO=blue · USER=green · typing anim</span></div>
-    </div>
-    <div class="component-wrap">
-      <div class="chips-row" style="max-width:280px">
-        <div class="chip active">Navigate to kitchen</div>
-        <div class="chip">What do you see?</div>
-        <div class="chip">Battery status</div>
-        <div class="chip">Come here</div>
-      </div>
-      <div class="anno">Quick Chips · <span>r20 · active=blue dim</span></div>
-    </div>
-  </div>
-</div>
-
-<div class="section">
-  <div class="section-label">10 Navigation Components</div>
-  <div class="gap-row">
-    <div class="component-wrap">
-      <div class="status-bar-comp"><div class="sb-time">09:41</div><div class="sb-right"><span>Wi-Fi 6</span><span>5G</span><span style="color:var(--blue)">▌▌▌▌</span></div></div>
-      <div class="anno">Status Bar · <span>390px</span></div>
-    </div>
-    <div class="component-wrap">
-      <div class="app-header-comp">
-        <div class="logo-wrap"><div class="logo-box"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="3" y="3" width="12" height="12" rx="3" stroke="#00aaff" stroke-width="1.5"/><circle cx="9" cy="9" r="2.5" fill="#00aaff" opacity="0.7"/><rect x="7" y="1" width="4" height="2" rx="1" fill="#00aaff" opacity="0.5"/></svg></div><div class="logo-name">ZEN<em>O</em></div></div>
-        <div class="pill pill-green"><span class="pill-dot g"></span>ONLINE</div>
-      </div>
-      <div class="anno">App Header · <span>390px</span></div>
-    </div>
-    <div class="component-wrap">
-      <div class="tab-bar"><div class="tab-ind"></div><div class="tab-item active">DASH</div><div class="tab-item">CONTROL</div><div class="tab-item">AI CHAT</div></div>
-      <div class="anno">Tab Bar · <span>sliding indicator · r14</span></div>
-    </div>
-    <div class="component-wrap">
-      <div class="bottom-nav" style="display:flex">
-        <div class="nav-item active"><div class="nav-icon">⊞</div><span>DASHBOARD</span></div>
-        <div class="nav-item"><div class="nav-icon">⊕</div><span>CONTROL</span></div>
-        <div class="nav-item"><div class="nav-icon">◎</div><span>VISION</span></div>
-        <div class="nav-item"><div class="nav-icon">⚙</div><span>SETTINGS</span></div>
-        <div class="nav-item"><div class="nav-icon">🔔</div><span>ALERTS</span></div>
-      </div>
-      <div class="anno">Bottom Nav · <span>390px · 5 tabs</span></div>
-    </div>
-  </div>
-</div>
-
-<div class="section">
-  <div class="section-label">11 Grid & Spacing Spec</div>
-  <div class="gap-row">
-    <div class="component-wrap">
-      <div class="grid-spec">
-        <div class="grid-margin" style="left:0"></div>
-        <div class="grid-margin" style="right:0"></div>
-        <div class="grid-label">
-          <strong>Canvas:</strong> 390px · mobile portrait<br>
-          <strong>Margin:</strong> 12px left + right<br>
-          <strong>Card radius:</strong> 16px outer · 12px inner<br>
-          <strong>Pill radius:</strong> 20px fully round<br>
-          <strong>Spacing scale:</strong> 6 · 8 · 10 · 12 · 16 · 20 · 24 · 32 · 48px<br>
-          <strong>Border default:</strong> rgba(0,170,255,0.12)<br>
-          <strong>Border glow:</strong> rgba(0,170,255,0.30)<br>
-          <strong>Card top line:</strong> linear-gradient → blue 30% → transparent<br>
-          <strong>Glow shadows:</strong> drop-shadow only on glowing elements
+    <div class="content">
+      <div class="battery-wrap">
+        <svg width="160" height="160" viewBox="0 0 160 160">
+          <defs>
+            <linearGradient id="battGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00e676"/>
+              <stop offset="100%" stop-color="#00aaff"/>
+            </linearGradient>
+          </defs>
+          <circle class="r-track" cx="80" cy="80" r="70"/>
+          <circle class="r-fill" cx="80" cy="80" r="70"/>
+        </svg>
+        <div class="battery-center">
+          <div class="batt-pct">82%</div>
+          <div class="batt-lbl">BATTERY</div>
         </div>
       </div>
-      <div class="anno">Grid Reference · <span>amber zones = 12px margins</span></div>
+      <div class="status-row">
+        <div class="status-card">
+          <div class="sc-label">STATUS</div>
+          <div class="sc-value green">Active</div>
+        </div>
+        <div class="status-card">
+          <div class="sc-label">MODE</div>
+          <div class="sc-value blue">Assist</div>
+        </div>
+      </div>
+      <div class="status-row">
+        <div class="status-card" style="flex:1;cursor:pointer" onclick="showCameraView()">
+          <div class="sc-label">VISION</div>
+          <div class="sc-value blue">360° Active ↗</div>
+        </div>
+        <div class="status-card" style="flex:1">
+          <div class="sc-label">TEMPERATURE</div>
+          <div class="sc-value">32°C</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-footer-label">DASHBOARD</div>
+    <div class="bottomnav">
+      <div class="nav-btn active" onclick="switchScreen('home')">
+        <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 6.5L8 2l6 4.5V14H10v-3H6v3H2V6.5z" stroke="#00aaff" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+        <div class="nav-label">Home</div>
+      </div>
+      <div class="nav-btn" onclick="switchScreen('control')">
+        <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        <div class="nav-label">Control</div>
+      </div>
+      <div class="nav-btn" onclick="switchScreen('chat')">
+        <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 3h12v8H9l-3 2v-2H2V3z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+        <div class="nav-label">AI Chat</div>
+      </div>
+      <div class="nav-btn" onclick="switchScreen('settings')">
+        <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.4"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M3.05 12.95l1.41-1.41M11.54 4.46l1.41-1.41" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        <div class="nav-label">Settings</div>
+      </div>
     </div>
   </div>
+
+  <!-- CONTROL -->
+  <div class="screen" id="screen-control">
+    <div class="topbar">
+      <div class="logo">ZENO</div>
+      <div class="online-dot"><div class="dot"></div>Online</div>
+    </div>
+    <div class="content">
+      <div class="dpad-side">
+        <div class="dpad">
+          <div class="dp empty"></div>
+          <div class="dp" onmousedown="pressDir(this,'FWD')" onmouseup="releaseDir(this)" ontouchstart="pressDir(this,'FWD')" ontouchend="releaseDir(this)">▲</div>
+          <div class="dp empty"></div>
+          <div class="dp" onmousedown="pressDir(this,'LEFT')" onmouseup="releaseDir(this)" ontouchstart="pressDir(this,'LEFT')" ontouchend="releaseDir(this)">◀</div>
+          <div class="dp center"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="4" stroke="rgba(0,170,255,0.5)" stroke-width="1.5"/><circle cx="10" cy="10" r="7.5" stroke="rgba(0,170,255,0.2)" stroke-width="1"/></svg></div>
+          <div class="dp" onmousedown="pressDir(this,'RIGHT')" onmouseup="releaseDir(this)" ontouchstart="pressDir(this,'RIGHT')" ontouchend="releaseDir(this)">▶</div>
+          <div class="dp empty"></div>
+          <div class="dp" onmousedown="pressDir(this,'BACK')" onmouseup="releaseDir(this)" ontouchstart="pressDir(this,'BACK')" ontouchend="releaseDir(this)">▼</div>
+          <div class="dp empty"></div>
+        </div>
+      </div>
+      <div class="ctrl-btns">
+        <button class="ctrl-btn primary" onclick="ctrlAction('Move Forward')">Move Forward</button>
+        <button class="ctrl-btn secondary" onclick="ctrlAction('Turn Left')">Turn Left</button>
+        <button class="ctrl-btn secondary" onclick="ctrlAction('Turn Right')">Turn Right</button>
+        <button class="ctrl-btn secondary" onclick="ctrlAction('Move Back')">Move Back</button>
+      </div>
+    </div>
+    <div class="screen-footer-label">CONTROL</div>
+    <div class="bottomnav">
+      <div class="nav-btn" onclick="switchScreen('home')">
+        <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 6.5L8 2l6 4.5V14H10v-3H6v3H2V6.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+        <div class="nav-label">Home</div>
+      </div>
+      <div class="nav-btn active" onclick="switchScreen('control')">
+        <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#00aaff" stroke-width="1.4"/><path d="M8 5v3l2 2" stroke="#00aaff" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        <div class="nav-label">Control</div>
+      </div>
+      <div class="nav-btn" onclick="switchScreen('chat')">
+        <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 3h12v8H9l-3 2v-2H2V3z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+        <div class="nav-label">AI Chat</div>
+      </div>
+      <div class="nav-btn" onclick="switchScreen('settings')">
+        <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.4"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M3.05 12.95l1.41-1.41M11.54 4.46l1.41-1.41" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        <div class="nav-label">Settings</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI CHAT -->
+  <div class="screen" id="screen-chat">
+    <div class="topbar">
+      <div class="logo">ZENO</div>
+      <div class="online-dot"><div class="dot"></div>Online</div>
+    </div>
+    <div class="content">
+      <div class="chat-window" id="chatWindow">
+        <div class="msg-row user">
+          <div class="msg-sender">You</div>
+          <div class="bubble">Go to the living room</div>
+        </div>
+        <div class="msg-row zeno">
+          <div class="msg-sender">ZENO</div>
+          <div class="bubble">Navigating to the living room.</div>
+        </div>
+        <div class="msg-row user">
+          <div class="msg-sender">You</div>
+          <div class="bubble">Pick up the book</div>
+        </div>
+        <div class="msg-row zeno">
+          <div class="msg-sender">ZENO</div>
+          <div class="bubble">Object detected. Picking up the book.</div>
+        </div>
+      </div>
+      <div class="chat-input-row">
+        <input class="chat-input" id="chatInput" placeholder="Type a command..." onkeydown="if(event.key==='Enter')sendChat()">
+        <div class="send-btn" onclick="sendChat()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M8 3l7 5-7 5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="screen-footer-label">AI CHAT</div>
+    <div class="bottomnav">
+      <div class="nav-btn" onclick="switchScreen('home')">
+        <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 6.5L8 2l6 4.5V14H10v-3H6v3H2V6.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+        <div class="nav-label">Home</div>
+      </div>
+      <div class="nav-btn" onclick="switchScreen('control')">
+        <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        <div class="nav-label">Control</div>
+      </div>
+      <div class="nav-btn active" onclick="switchScreen('chat')">
+        <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 3h12v8H9l-3 2v-2H2V3z" stroke="#00aaff" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+        <div class="nav-label">AI Chat</div>
+      </div>
+      <div class="nav-btn" onclick="switchScreen('settings')">
+        <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.4"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M3.05 12.95l1.41-1.41M11.54 4.46l1.41-1.41" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        <div class="nav-label">Settings</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="screen" id="screen-settings">
+    <div class="topbar">
+      <div class="logo">ZENO</div>
+      <div class="online-dot"><div class="dot"></div>Online</div>
+    </div>
+    <div class="content">
+      <div class="setting-group-label">Connectivity</div>
+      <div class="setting-row" onclick="toggleSetting(this)">
+        <div class="setting-left"><div class="setting-name">Wi-Fi 6</div><div class="setting-sub">Connected · 5G Active</div></div>
+        <div class="toggle on"><div class="toggle-knob"></div></div>
+      </div>
+      <div class="setting-row" onclick="toggleSetting(this)">
+        <div class="setting-left"><div class="setting-name">Bluetooth 5.2</div><div class="setting-sub">Paired devices: 2</div></div>
+        <div class="toggle on"><div class="toggle-knob"></div></div>
+      </div>
+      <div class="setting-group-label">AI Systems</div>
+      <div class="setting-row" onclick="toggleSetting(this)">
+        <div class="setting-left"><div class="setting-name">Learning Mode</div><div class="setting-sub">ZENO Core AI v1.0</div></div>
+        <div class="toggle on"><div class="toggle-knob"></div></div>
+      </div>
+      <div class="setting-row" onclick="toggleSetting(this)">
+        <div class="setting-left"><div class="setting-name">Voice Recognition</div><div class="setting-sub">Always listening</div></div>
+        <div class="toggle on"><div class="toggle-knob"></div></div>
+      </div>
+      <div class="setting-row" onclick="toggleSetting(this)">
+        <div class="setting-left"><div class="setting-name">Object Detection</div><div class="setting-sub">360° AI Camera</div></div>
+        <div class="toggle on"><div class="toggle-knob"></div></div>
+      </div>
+      <div class="setting-group-label">Hardware</div>
+      <div class="setting-row" onclick="showCameraView()">
+        <div class="setting-left"><div class="setting-name">Camera View</div><div class="setting-sub">Live feed · 360° awareness</div></div>
+        <div class="chevron">›</div>
+      </div>
+      <div class="setting-row" onclick="showConcept()">
+        <div class="setting-left"><div class="setting-name">About ZENO</div><div class="setting-sub">AI Robotics · Future</div></div>
+        <div class="chevron">›</div>
+      </div>
+    </div>
+    <div class="screen-footer-label">SETTINGS</div>
+    <div class="bottomnav">
+      <div class="nav-btn" onclick="switchScreen('home')">
+        <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 6.5L8 2l6 4.5V14H10v-3H6v3H2V6.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+        <div class="nav-label">Home</div>
+      </div>
+      <div class="nav-btn" onclick="switchScreen('control')">
+        <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        <div class="nav-label">Control</div>
+      </div>
+      <div class="nav-btn" onclick="switchScreen('chat')">
+        <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 3h12v8H9l-3 2v-2H2V3z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+        <div class="nav-label">AI Chat</div>
+      </div>
+      <div class="nav-btn active" onclick="switchScreen('settings')">
+        <div class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2" stroke="#00aaff" stroke-width="1.4"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M3.05 12.95l1.41-1.41M11.54 4.46l1.41-1.41" stroke="#00aaff" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        <div class="nav-label">Settings</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMERA OVERLAY -->
+  <div class="camera-overlay" id="cameraOverlay">
+    <div class="cam-topbar">
+      <div class="cam-back" onclick="hideCameraView()">‹</div>
+      <div class="logo">ZENO</div>
+      <div class="cam-dots">
+        <div class="cam-dot active"></div>
+        <div class="cam-dot" onclick="this.parentElement.querySelectorAll('.cam-dot').forEach(d=>d.classList.remove('active'));this.classList.add('active')"></div>
+        <div class="cam-dot" onclick="this.parentElement.querySelectorAll('.cam-dot').forEach(d=>d.classList.remove('active'));this.classList.add('active')"></div>
+      </div>
+    </div>
+    <div class="cam-feed">
+      <div class="cam-feed-fake">
+        <div class="cam-window"></div>
+        <div class="cam-sofa"></div>
+        <div class="cam-table"></div>
+      </div>
+    </div>
+    <div class="cam-controls">
+      <div style="display:flex;gap:8px">
+        <div class="cam-icon-btn" onclick="showToast('📷 Snapshot saved')">📷</div>
+        <div class="cam-icon-btn" onclick="showToast('🎥 Recording started')">⏺</div>
+        <div class="cam-icon-btn" onclick="showToast('🔦 Spotlight on')">💡</div>
+      </div>
+      <div class="cam-nav-arrows">
+        <div class="cam-arrow empty"></div>
+        <div class="cam-arrow" onclick="showToast('Camera ↑')">▲</div>
+        <div class="cam-arrow empty"></div>
+        <div class="cam-arrow" onclick="showToast('Camera ←')">◀</div>
+        <div class="cam-arrow cam-center"></div>
+        <div class="cam-arrow" onclick="showToast('Camera →')">▶</div>
+        <div class="cam-arrow empty"></div>
+        <div class="cam-arrow" onclick="showToast('Camera ↓')">▼</div>
+        <div class="cam-arrow empty"></div>
+      </div>
+    </div>
+    <div class="cam-footer-label">CAMERA VIEW</div>
+  </div>
+
+  <!-- CONCEPT OVERLAY -->
+  <div class="camera-overlay" id="conceptOverlay" style="justify-content:space-between">
+    <div class="cam-topbar">
+      <div class="cam-back" onclick="hideConcept()">‹</div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--text-muted);letter-spacing:0.15em">ABOUT ZENO</div>
+      <div style="width:32px"></div>
+    </div>
+    <div class="concept-body">
+      <div class="concept-tag">CONCEPT</div>
+      <div class="concept-text">ZENO is more than a robot.<br>It's a companion that learns,<br>adapts, and grows with you.</div>
+      <div class="zeno-big-logo">
+        <div class="z-mark"><span>Z</span></div>
+        <div class="zeno-wordmark">ZENO</div>
+      </div>
+      <div class="concept-tagline">BUILT FOR A BETTER TOMORROW.</div>
+    </div>
+    <div class="concept-back-btn" onclick="hideConcept()">← BACK TO APP</div>
+  </div>
+
 </div>
 
+<script>
+  function switchScreen(name) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-' + name).classList.add('active');
+  }
+  function showCameraView() { document.getElementById('cameraOverlay').classList.add('active'); }
+  function hideCameraView() { document.getElementById('cameraOverlay').classList.remove('active'); }
+  function showConcept() { document.getElementById('conceptOverlay').classList.add('active'); }
+  function hideConcept() { document.getElementById('conceptOverlay').classList.remove('active'); }
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 1800);
+  }
+  function pressDir(el, dir) {
+    el.classList.add('pressed');
+    showToast('ZENO moving ' + dir);
+  }
+  function releaseDir(el) { el.classList.remove('pressed'); }
+  function ctrlAction(action) {
+    showToast('⚡ ' + action);
+    const map = {'Move Forward':1,'Turn Left':3,'Turn Right':5,'Move Back':7};
+    const dpAll = document.querySelectorAll('.dpad .dp');
+    dpAll.forEach(d => d.classList.remove('pressed'));
+    const idx = map[action];
+    if (idx !== undefined && dpAll[idx]) {
+      dpAll[idx].classList.add('pressed');
+      setTimeout(() => dpAll[idx].classList.remove('pressed'), 400);
+    }
+  }
+  function toggleSetting(row) {
+    const toggle = row.querySelector('.toggle');
+    if (!toggle) return;
+    const isOn = toggle.classList.contains('on');
+    toggle.classList.toggle('on', !isOn);
+    toggle.classList.toggle('off', isOn);
+    showToast(row.querySelector('.setting-name').textContent + (isOn ? ' OFF' : ' ON'));
+  }
+  const zenoReplies = [
+    "Understood. Executing now.",
+    "Task received. On my way.",
+    "Object detected. Proceeding with caution.",
+    "Navigation complete. What's next?",
+    "AI systems active. Processing command.",
+    "Vision system scanning area. Stand by.",
+    "Command confirmed. Battery at 82% — all systems go.",
+    "Modular arm engaged. Precision grip active.",
+  ];
+  function sendChat() {
+    const input = document.getElementById('chatInput');
+    const val = input.value.trim();
+    if (!val) return;
+    const win = document.getElementById('chatWindow');
+    win.innerHTML += `<div class="msg-row user"><div class="msg-sender">You</div><div class="bubble">${val}</div></div>`;
+    input.value = '';
+    win.scrollTop = win.scrollHeight;
+    const typId = 'typ_' + Date.now();
+    win.innerHTML += `<div class="msg-row zeno" id="${typId}"><div class="msg-sender">ZENO</div><div class="typing-bubble"><div class="td"></div><div class="td"></div><div class="td"></div></div></div>`;
+    win.scrollTop = win.scrollHeight;
+    setTimeout(() => {
+      const el = document.getElementById(typId);
+      const reply = zenoReplies[Math.floor(Math.random() * zenoReplies.length)];
+      if (el) el.outerHTML = `<div class="msg-row zeno"><div class="msg-sender">ZENO</div><div class="bubble">${reply}</div></div>`;
+      win.scrollTop = win.scrollHeight;
+    }, 1000 + Math.random() * 600);
+  }
+</script>
 </body>
 </html>
